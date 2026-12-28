@@ -28,3 +28,7 @@ User-Agent explicite, cache (≥ 1 h pour Overpass, ≥ 6 h pour les circulaires
 
 ## Décision 2026-12-28 (Marc)
 Les prix viennent d'un fichier (`prices.json`, voir [data-format.md](data-format.md)) ; les épiceries viennent d'OpenStreetMap. L'automatisme qui remplit le fichier est un sous-projet séparé, tenu par Marc. Une republication du site suffit pour prendre en compte un fichier mis à jour. Prochaine étape : go/no-go sur la maquette.
+
+## Décisions 2026-12-28 (Marc, suite)
+- Nom du projet : **Banane**. Déploiement sur **GitHub Pages**, comme Whack-a-Mute, qui reste la référence pour le déploiement, le suivi et la documentation.
+- Texte d'économie : « Quantité de 3 lb chez X plutôt que chez Y : 60 ¢ d'économisés. » Pas de phrase humoristique en plus ; « régime » ne se dit pas au Québec.

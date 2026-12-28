@@ -77,3 +77,14 @@ export function sortRows(rows: Row[], mode: SortMode): Row[] {
 }
 
 export const bestRow = (rows: Row[]): Row | undefined => sortRows(rows, 'price').find((r) => r.price)
+
+/** Ligne d'économie : 3 lb au moins cher plutôt qu'au plus cher. Vide s'il n'y a rien à comparer. */
+export function savingsLine(rows: Row[]): string {
+  const priced = sortRows(rows, 'price').filter((r) => r.price)
+  const first = priced[0], last = priced[priced.length - 1]
+  if (!first || !last || first === last) return ''
+  const cents = Math.round((last.price!.perLb - first.price!.perLb) * 3 * 100)
+  if (cents <= 0) return ''
+  const amount = cents < 100 ? `${cents} ¢` : `${(cents / 100).toFixed(2).replace('.', ',')} $`
+  return `Quantité de 3 lb chez ${first.chain.name} plutôt que chez ${last.chain.name} : ${amount} d'économisés.`
+}

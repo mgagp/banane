@@ -1,0 +1,29 @@
+# Mises à jour automatiques des dépendances, comme Whack-a-Mute : une PR groupée par semaine
+# (correctifs et mineures), les majeures à part. Marc décide de la fusion.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Montreal
+    labels: ["dépendances"]
+    groups:
+      developpement:
+        dependency-type: development
+        update-types: [minor, patch]
+      site:
+        dependency-type: production
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: America/Montreal
+    labels: ["dépendances"]
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,6 +1,6 @@
 # Format du fichier de prix (`prices.json`, schemaVersion 1)
 
-Le site lit ce fichier ; un sous-projet séparé (à la charge de Marc) le produit. Les épiceries viennent d'OpenStreetMap, les prix de ce fichier. Les deux se rejoignent par la bannière (`osmBrands` ↔ `brand`/`name` OSM). Exemple complet : [`data/prices.sample.json`](../data/prices.sample.json).
+Le site lit ce fichier ; un sous-projet séparé (à la charge de Marc) le produit. Les épiceries viennent d'OpenStreetMap, les prix de ce fichier. Les deux se rejoignent par la bannière (`osmBrands` ↔ `brand`/`name` OSM). Exemple complet : [`public/prices.json`](../public/prices.json).
 
 ## Racine
 | Champ | Type | Notes |

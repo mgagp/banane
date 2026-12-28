@@ -1,0 +1,27 @@
+{
+  "name": "banane",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prices:check": "node scripts/check-prices.mjs",
+    "poc": "node poc/poc.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@10.33.1",
+  "license": "MIT"
+}

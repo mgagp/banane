@@ -130,8 +130,8 @@ function render(){
       <div class="price">${money(p.perLb)}/lb<small>${money(p.perKg)}/kg</small><span class="dist">${n.km.toFixed(1).replace(".",",")} km</span></div></li>`;
   }).join("");
   const best=rows.filter(r=>r.p).sort(cmp.price)[0], worst=rows.filter(r=>r.p).sort(cmp.price).pop();
-  const save=((worst.p.perLb-best.p.perLb)*3).toFixed(2).replace(".",",");
-  document.getElementById("joke").textContent=`Un régime de 3 lb chez ${best.c.name} plutôt que chez ${worst.c.name} : ${save} $ d'économisés. Un régime qui paie, ça se peut.`;
+  const save=(worst.p.perLb-best.p.perLb)*3;
+  document.getElementById("joke").textContent=`Quantité de 3 lb chez ${best.c.name} plutôt que chez ${worst.c.name} : ${Math.round(save*100)} ¢ d'économisés.`;
 }
 document.getElementById("s-price").onclick=()=>{mode="price";render()};
 document.getElementById("s-dist").onclick=()=>{mode="dist";render()};

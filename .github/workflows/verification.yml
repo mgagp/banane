@@ -1,0 +1,28 @@
+# Vérifie le site sur chaque PR, et avant chaque mise en ligne (appelé par pages.yml).
+# Calqué sur Whack-a-Mute. Le fichier de prix est validé ici : un fichier invalide n'est jamais publié.
+name: Vérification
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    name: Typecheck, tests, prix et build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm prices:check
+      - run: pnpm build

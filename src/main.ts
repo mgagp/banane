@@ -1,5 +1,6 @@
 import './style.css'
-import { bestRow, buildRows, daysBetween, sortRows, type PriceFile, type Row, type SortMode, type Store } from './core.ts'
+import { bestRow, buildRows, daysBetween, savingsLine, sortRows, type Row, type SortMode, type Store } from './core.ts'
+import { priceFileSchema } from './schema.ts'
 import { demoStores, fetchStores, locate, type Place } from './geo.ts'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -35,11 +36,7 @@ function render(): void {
       <p class="meta">relevé le ${fmtDate(p.checkedAt)}${p.note ? ' · ' + esc(p.note) : ''}${src}${r.stores > 1 ? ` · ${r.stores} succursales` : ''}</p></div>
       <div class="price">${fmtMoney(p.perLb)}/lb<small>${fmtMoney(p.perKg)}/kg</small><span class="dist">${fmtKm(s.dist)}</span></div></li>`
   }).join('')
-  const priced = sortRows(rows, 'price').filter((r) => r.price)
-  const first = priced[0], last = priced[priced.length - 1]
-  $('joke').textContent = first && last && first !== last
-    ? `Un régime de 3 lb chez ${first.chain.name} plutôt que chez ${last.chain.name} : ${((last.price!.perLb - first.price!.perLb) * 3).toFixed(2).replace('.', ',')} $ d'économisés. Un régime qui paie, ça se peut.`
-    : ''
+  $('joke').textContent = savingsLine(rows)
 }
 
 function msg(text: string, err = false): void {
@@ -50,8 +47,9 @@ async function load(place: Place): Promise<void> {
   const radius = Number($<HTMLSelectElement>('radius').value)
   $('list').innerHTML = '<li style="display:block"><p class="loading">🍌</p></li>'
   try {
-    const file: PriceFile = await (await fetch(`${import.meta.env.BASE_URL}prices.json`)).json()
-    if (file.schemaVersion !== 1) throw new Error('format de prix inconnu')
+    const parsed = priceFileSchema.safeParse(await (await fetch(`${import.meta.env.BASE_URL}prices.json`)).json())
+    if (!parsed.success) throw new Error('fichier de prix invalide')
+    const file = parsed.data
     $('upd').textContent = fmtDate(file.generatedAt)
     const stores: Store[] = params.has('demo') ? demoStores() : await fetchStores(place, radius)
     rows = buildRows(file, stores, today, place.postal)

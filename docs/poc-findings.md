@@ -41,7 +41,7 @@ Conclusion : pas de source gratuite et respectueuse pour le prix régulier des g
 - **Idée retenue pour évaluer** : tâche CI hebdomadaire = (1) spéciaux via Flipp, (2) prix réguliers via recherche web avec modèle, chaque prix gardant URL source + date, avec revue humaine rapide avant publication.
 
 ## 5. Prototype « prix réguliers par recherche web » (2026-12-28)
-Fait avec la recherche web de cette session (équivalent de l'outil `web_search` de l'API Claude). Échantillon : `data/prices.sample.json`.
+Fait avec la recherche web de cette session (équivalent de l'outil `web_search` de l'API Claude). Échantillon : `public/prices.json`.
 
 | Bannière | Prix régulier relevé | Confiance | Remarque |
 |---|---|---|---|

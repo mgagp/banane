@@ -1,0 +1,35 @@
+# Suivi des prix : chaque vendredi matin, ouvre une issue si public/prices.json date de plus de 14 jours
+# (le site marque alors les prix « périmés »). Jamais deux issues à la fois.
+name: Prix périmés
+
+on:
+  schedule:
+    - cron: "0 11 * * 5" # vendredi, vers 6 h à Montréal
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Âge du fichier de prix
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          genere=$(node -p "require('./public/prices.json').generatedAt")
+          age=$(( ( $(date +%s) - $(date -d "$genere" +%s) ) / 86400 ))
+          echo "prices.json généré le $genere ($age jours)"
+          if [ "$age" -le 14 ]; then exit 0; fi
+          titre="Mettre à jour les prix"
+          deja=$(gh issue list --state open --search "\"$titre\" in:title" --json number --jq 'length')
+          if [ "$deja" != "0" ]; then echo "Une issue est déjà ouverte."; exit 0; fi
+          gh issue create --title "$titre (fichier de $age jours)" --label "prix" \
+            --body "Rappel automatique (\`prix-perimes.yml\`) : \`public/prices.json\` a été généré le $genere. Passé 14 jours, le site affiche « PÉRIMÉ » ; passé 30 jours, il ignore le prix.
+
+          - [ ] Relancer l'automatisme qui produit le fichier (ou le mettre à jour à la main)
+          - [ ] \`pnpm prices:check\`
+          - [ ] Pousser sur \`main\` : la mise en ligne se fait toute seule"
