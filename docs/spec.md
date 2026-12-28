@@ -10,7 +10,7 @@ Comptes, panier, historique, exhaustivité, autres produits (le produit cible po
 1. Position : géolocalisation du navigateur, repli sur IP, repli sur saisie du code postal.
 2. Épiceries : OpenStreetMap via Overpass (`shop=supermarket|greengrocer`), cache local.
 3. Prix : circulaires hebdomadaires via Flipp (API non documentée), appariées aux bannières trouvées à l'étape 2.
-4. Affichage : mini-fiche par épicerie (bannière, prix et unité, validité du spécial, distance, adresse), « meilleur spécial » mis en évidence. Si aucun spécial : message humoristique, pas d'erreur.
+4. Affichage : mini-fiche par épicerie (bannière, prix et unité, spécial ou régulier, validité, distance, adresse), « meilleur prix » mis en évidence. Deux tris seulement : par prix, par distance. Si aucun prix : message humoristique, pas d erreur.
 
 ## Direction artistique
 Thème banane (jaunes éclatés, contrastes forts), ton absurde et léger, comme Whack-a-Mute. Palette de départ à reprendre de Whack-a-Mute (violet #8900ff, ambre #f59e0b, vert #16a34a, rouge #dc2626).
