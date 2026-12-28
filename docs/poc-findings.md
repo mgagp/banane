@@ -20,3 +20,15 @@ Flipp (`backflipp.wishabi.com`, API non officielle utilisée par le site de circ
 1. Décider si on veut aussi le prix régulier, ou seulement les spéciaux.
 2. Vérifier le CORS depuis un navigateur pour trancher proxy ou non.
 3. Maquette banane dans l'esprit de Whack-a-Mute.
+
+## 3. Prix réguliers — exploration (2026-12-28)
+Décision de Marc : on veut le meilleur prix, spécial ou régulier ; deux tris : prix et distance.
+
+Vérifications faites (robots.txt + une requête polie, sans contournement) :
+- **IGA** : robots.txt et pages répondent 403 (protection anti-robot). Écarté.
+- **Maxi / Provigo** : robots.txt permissif, mais la recherche de produits répond 403 à un client automatisé. Écarté sans contournement.
+- **Metro / Super C** : robots.txt interdit la recherche (`*/recherche`, `keywords=`). Écarté.
+- **Walmart.ca** : recherche interdite par robots.txt. Écarté.
+- **Open Prices (Open Food Facts)** : API ouverte, mais seulement 17 prix de bananes au Canada, tous à Vancouver. Inutile ici.
+
+Conclusion : pas de source gratuite et respectueuse pour le prix régulier des grandes bannières. Pistes restantes : table de prix réguliers saisie à la main (par bannière, avec date), ou entente/API officielle si une bannière en offre une.
