@@ -1,0 +1,10 @@
+{
+  "_note": "Prototype 2026-12-28, releve par recherche web (pas verifie en magasin). confiance: haute = page officielle de la banniere citee; moyenne = comparateur tiers; basse = estimation/ancien.",
+  "unit": "CAD/lb",
+  "prices": [
+    {"chain":"Super C","kind":"regular","perLb":0.79,"perKg":1.74,"confidence":"haute","source":"https://www.superc.ca/allees/fruits-et-legumes/fruits/bananes-et-plantains/banane/p/4011","asOf":"2026-12-28","note":"1,52 $/kg vu ailleurs = ancien prix de circulaire (Dole), pas le regulier"},
+    {"chain":"Maxi","kind":"regular","perLb":0.79,"perKg":1.74,"confidence":"haute","source":"https://www.maxi.ca/fr/alimentation/fruits-et-l-gumes/fruits-frais/bananes/c/29724","asOf":"2026-12-28"},
+    {"chain":"Metro","kind":"regular","perLb":0.89,"perKg":1.96,"confidence":"moyenne","source":"https://www.metro.ca/epicerie-en-ligne/allees/fruits-et-legumes/fruits/bananes-et-plantains/banane/p/4011","asOf":"non daté","note":"page officielle sans date de releve; comparatif eezly sept. 2026 dit 1,79 $/kg"},
+    {"chain":"IGA","kind":"regular","perLb":null,"perKg":null,"confidence":"basse","source":null,"asOf":null,"note":"sources contradictoires : 1,69 / 1,79 / 2,20 $/kg ; aucune page officielle trouvee"}
+  ]
+}
