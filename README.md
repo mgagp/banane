@@ -14,6 +14,10 @@ node poc/poc.mjs                                   # position par IP, rayon 15 k
 node poc/poc.mjs --lat 45.5017 --lon -73.5673 --radius 10 --postal H2X1Y4
 ```
 
+## Site
+
+Voir [site/README.md](site/README.md).
+
 ## Référence
 
 Direction artistique, pile technique (TypeScript + Vite, navigateur desktop d'abord), déploiement et suivi :
