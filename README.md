@@ -1,0 +1,20 @@
+# 🍌 Banane
+
+Petit projet clin d'œil : trouver le bon spécial sur les bananes dans les épiceries autour de soi.
+Inspiré de la belle-maman qui fait un détour pour dénicher le meilleur prix — sur un fruit qui coûte déjà presque rien.
+
+**Statut : preuve de concept.** Voir [docs/spec.md](docs/spec.md) et [docs/poc-findings.md](docs/poc-findings.md).
+
+## Essayer la preuve de concept
+
+Node 18+ requis, aucune dépendance.
+
+```powershell
+node poc/poc.mjs                                   # position par IP, rayon 15 km
+node poc/poc.mjs --lat 45.5017 --lon -73.5673 --radius 10 --postal H2X1Y4
+```
+
+## Référence
+
+Direction artistique, pile technique (TypeScript + Vite, navigateur desktop d'abord), déploiement et suivi :
+calqués sur Whack-a-Mute (projet frère).

@@ -1,0 +1,27 @@
+# Spécifications — Banane (v0, brouillon)
+
+## But
+Au lancement, sans rien configurer : repérer les épiceries dans un rayon (15 km par défaut, paramétrable), obtenir le prix actuel des bananes pour quelques-unes, afficher une courte liste de mini-fiches triée par prix.
+
+## Hors portée
+Comptes, panier, historique, exhaustivité, autres produits (le produit cible pourrait devenir un paramètre plus tard). Best effort assumé.
+
+## Flux
+1. Position : géolocalisation du navigateur, repli sur IP, repli sur saisie du code postal.
+2. Épiceries : OpenStreetMap via Overpass (`shop=supermarket|greengrocer`), cache local.
+3. Prix : circulaires hebdomadaires via Flipp (API non documentée), appariées aux bannières trouvées à l'étape 2.
+4. Affichage : mini-fiche par épicerie (bannière, prix et unité, validité du spécial, distance, adresse), « meilleur spécial » mis en évidence. Si aucun spécial : message humoristique, pas d'erreur.
+
+## Direction artistique
+Thème banane (jaunes éclatés, contrastes forts), ton absurde et léger, comme Whack-a-Mute. Palette de départ à reprendre de Whack-a-Mute (violet #8900ff, ambre #f59e0b, vert #16a34a, rouge #dc2626).
+
+## Pile
+TypeScript + Vite, navigateur desktop. Appels réseau côté client si CORS le permet, sinon petit proxy sans état (à trancher après la POC). Déploiement et suivi à calquer sur Whack-a-Mute.
+
+## Règles de bonne conduite
+User-Agent explicite, cache (≥ 1 h pour Overpass, ≥ 6 h pour les circulaires), pas de requêtes en rafale, respect de robots.txt/conditions pour tout scraping futur. Voir les risques dans poc-findings.md.
+
+## Questions ouvertes
+- CORS de Flipp et Overpass depuis un navigateur ?
+- Prix régulier (hors spécial) : nécessaire ? Sources possibles : sites des bannières (à examiner conditions d'utilisation).
+- Application mobile plus tard, ou web seulement ?
