@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banane — le bon spécial</title>
+<style>
+  :root{--bg:#0b1020;--panel:#111a33;--ink:#f8fafc;--mute:#9fb0d6;--ban:#fcd34d;--ban2:#f59e0b;--vio:#8900ff;--vio2:#c4b5fd;--ok:#22c55e;--bad:#ef4444}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--ink);font-family:Verdana,'Segoe UI',sans-serif;
+    background:radial-gradient(circle at 15% 10%,#2a1a5e 0,transparent 40%),radial-gradient(circle at 90% 80%,#4a3300 0,transparent 35%),var(--bg)}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+  header{text-align:center;position:relative}
+  h1{margin:0;font-size:clamp(38px,8vw,64px);letter-spacing:-1px;color:var(--ban);text-shadow:4px 4px 0 var(--vio),8px 8px 0 #000;transform:rotate(-2deg);display:inline-block}
+  .sub{margin:14px 0 0;color:var(--vio2)}
+  .peel{position:absolute;right:6%;top:-6px;font-size:54px;transform:rotate(18deg)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:26px 0 18px;padding:12px 14px;background:var(--panel);border:3px solid var(--vio);border-radius:14px;box-shadow:5px 5px 0 #000}
+  .where{font-size:14px;color:var(--mute)} .where b{color:var(--ink)}
+  .seg{display:flex;border:3px solid var(--ban);border-radius:999px;overflow:hidden}
+  .seg button{font:inherit;font-weight:700;padding:9px 16px;border:0;cursor:pointer;background:transparent;color:var(--ban)}
+  .seg button[aria-pressed=true]{background:var(--ban);color:#1a1200}
+  ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 16px;background:var(--panel);border:3px solid #334155;border-radius:16px;box-shadow:6px 6px 0 #000;transition:transform .15s}
+  li:hover{transform:translate(-2px,-2px) rotate(-.4deg)}
+  li.best{border-color:var(--ban);background:linear-gradient(135deg,#2b2208,var(--panel))}
+  li.na{opacity:.6;border-style:dashed}
+  .rank{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:var(--ban);color:#1a1200;border:3px solid #000;transform:rotate(-8deg)}
+  li.na .rank{background:#334155;color:var(--mute)}
+  .name{font-size:20px;font-weight:800;margin:0}
+  .meta{margin:4px 0 0;font-size:13px;color:var(--mute)} .meta a{color:var(--vio2)}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-right:6px;border:2px solid #000}
+  .t-sp{background:var(--ok);color:#052e12} .t-rg{background:var(--vio2);color:#1e1b4b} .t-lo{background:var(--ban2);color:#1a1200} .t-old{background:var(--bad);color:#fff}
+  .price{text-align:right;font-weight:900;font-size:30px;color:var(--ban);line-height:1}
+  .price small{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:6px}
+  .dist{display:block;font-size:13px;color:var(--ink);margin-top:2px}
+  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--mute)}
+  .joke{margin-top:22px;text-align:center;font-style:italic;color:var(--vio2)}
+  @media(max-width:560px){li{grid-template-columns:48px 1fr}.price{grid-column:1/-1;text-align:left}.rank{width:44px;height:44px;font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="peel" aria-hidden="true">🍌</span><h1>Banane</h1><p class="sub">Le bon spécial, sans faire trois détours.</p></header>
+
+  <div class="bar">
+    <div class="where">📍 <b id="loc">Montréal</b> · rayon <b>15 km</b> · mis à jour le <b id="upd"></b></div>
+    <div class="seg" role="group" aria-label="Tri">
+      <button id="s-price" aria-pressed="true">Meilleur prix</button>
+      <button id="s-dist" aria-pressed="false">Plus proche</button>
+    </div>
+  </div>
+
+  <ol id="list"></ol>
+  <p class="joke" id="joke"></p>
+  <footer>Prix de la banane au poids · épiceries : © contributeurs OpenStreetMap · maquette avec données d'exemple</footer>
+</div>
+
+<script>
+// Données d'exemple : même format que data/prices.sample.json + distances « OSM » fictives.
+const FILE = {"schemaVersion":1,"product":"banane","currency":"CAD","generatedAt":"2026-12-28T19:40:00Z","chains":[
+ {"id":"super-c","name":"Super C","prices":[{"kind":"regular","perLb":0.79,"perKg":1.74,"checkedAt":"2026-12-28","source":"https://www.superc.ca/","confidence":"high"}]},
+ {"id":"maxi","name":"Maxi","prices":[{"kind":"regular","perLb":0.79,"perKg":1.74,"checkedAt":"2026-12-28","source":"https://www.maxi.ca/","confidence":"high"}]},
+ {"id":"metro","name":"Metro","prices":[{"kind":"regular","perLb":0.89,"perKg":1.96,"checkedAt":"2026-12-28","source":"https://www.metro.ca/","confidence":"medium","note":"page officielle non datée"}]},
+ {"id":"iga","name":"IGA","prices":[]},
+ {"id":"supermarche-pa","name":"Supermarché PA","prices":[{"kind":"special","perLb":0.69,"perKg":1.52,"validFrom":"2026-12-28","validTo":"2027-01-04","checkedAt":"2026-12-28","source":"flipp","confidence":"high"}]}]};
+const NEAREST = {"super-c":{km:4.8,addr:"Rue Jean-Talon E."},"maxi":{km:2.9,addr:"Boul. Saint-Laurent"},"metro":{km:1.2,addr:"Rue Saint-Denis"},"iga":{km:0.8,addr:"Rue Rachel E."},"supermarche-pa":{km:3.2,addr:"Av. du Parc"}};
+const TODAY = "2026-12-28";
+const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+
+function pick(chain){
+  const ok=chain.prices.filter(p=>days(p.checkedAt,TODAY)<=30 && (p.kind==="regular"||(p.validFrom<=TODAY&&TODAY<=p.validTo)));
+  return ok.sort((a,b)=>a.perLb-b.perLb)[0]||null;
+}
+const rows=FILE.chains.map(c=>({c,p:pick(c),n:NEAREST[c.id]}));
+let mode="price";
+const cmp={
+  price:(a,b)=>(a.p?0:1)-(b.p?0:1)||(a.p&&a.p.perLb-b.p.perLb)||a.n.km-b.n.km,
+  dist:(a,b)=>a.n.km-b.n.km||(a.p&&b.p?a.p.perLb-b.p.perLb:(a.p?-1:1))
+};
+const money=n=>n.toFixed(2).replace(".",",")+" $";
+function render(){
+  document.getElementById("upd").textContent=new Date(FILE.generatedAt).toLocaleDateString("fr-CA",{day:"numeric",month:"long"});
+  document.getElementById("s-price").setAttribute("aria-pressed",mode==="price");
+  document.getElementById("s-dist").setAttribute("aria-pressed",mode==="dist");
+  const sorted=[...rows].sort(cmp[mode]);
+  const bestId=[...rows].filter(r=>r.p).sort(cmp.price)[0]?.c.id;
+  document.getElementById("list").innerHTML=sorted.map((r,i)=>{
+    const {c,p,n}=r;
+    if(!p) return `<li class="na"><div class="rank">?</div><div><p class="name">${c.name}</p><p class="meta">Prix non disponible pour l'instant · ${n.addr}</p></div><div class="price"><span class="dist">${n.km.toFixed(1).replace(".",",")} km</span></div></li>`;
+    const age=days(p.checkedAt,TODAY);
+    const tags=[p.kind==="special"?`<span class="tag t-sp">SPÉCIAL</span>`:`<span class="tag t-rg">PRIX RÉGULIER</span>`,
+      p.confidence==="medium"||p.confidence==="low"?`<span class="tag t-lo">À CONFIRMER</span>`:"",
+      age>14?`<span class="tag t-old">PÉRIMÉ</span>`:""].join("");
+    const until=p.kind==="special"?` · jusqu'au ${new Date(p.validTo+"T12:00").toLocaleDateString("fr-CA",{day:"numeric",month:"long"})}`:"";
+    return `<li class="${c.id===bestId?"best":""}"><div class="rank">${i+1}</div>
+      <div><p class="name">${c.name}${c.id===bestId?" 🍌":""}</p>
+      <p class="meta">${tags}${n.addr}${until}</p>
+      <p class="meta">relevé le ${new Date(p.checkedAt+"T12:00").toLocaleDateString("fr-CA",{day:"numeric",month:"long"})}${p.note?" · "+p.note:""}</p></div>
+      <div class="price">${money(p.perLb)}/lb<small>${money(p.perKg)}/kg</small><span class="dist">${n.km.toFixed(1).replace(".",",")} km</span></div></li>`;
+  }).join("");
+  const best=rows.filter(r=>r.p).sort(cmp.price)[0], worst=rows.filter(r=>r.p).sort(cmp.price).pop();
+  const save=((worst.p.perLb-best.p.perLb)*3).toFixed(2).replace(".",",");
+  document.getElementById("joke").textContent=`Un régime de 3 lb chez ${best.c.name} plutôt que chez ${worst.c.name} : ${save} $ d'économisés. Belle-maman approuve le détour.`;
+}
+document.getElementById("s-price").onclick=()=>{mode="price";render()};
+document.getElementById("s-dist").onclick=()=>{mode="dist";render()};
+render();
+</script>
+</body>
+</html>

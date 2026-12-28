@@ -3,7 +3,7 @@
 Petit projet clin d'œil : trouver le bon spécial sur les bananes dans les épiceries autour de soi.
 Inspiré de la belle-maman qui fait un détour pour dénicher le meilleur prix — sur un fruit qui coûte déjà presque rien.
 
-**Statut : preuve de concept.** Voir [docs/spec.md](docs/spec.md) et [docs/poc-findings.md](docs/poc-findings.md).
+**Statut : preuve de concept terminée, maquette prête pour go/no-go.** Voir [docs/spec.md](docs/spec.md), [docs/data-format.md](docs/data-format.md), [docs/poc-findings.md](docs/poc-findings.md) et [mockup/index.html](mockup/index.html) (ouvrir dans un navigateur).
 
 ## Essayer la preuve de concept
 

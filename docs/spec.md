@@ -25,3 +25,6 @@ User-Agent explicite, cache (≥ 1 h pour Overpass, ≥ 6 h pour les circulaires
 - CORS de Flipp et Overpass depuis un navigateur ?
 - Prix régulier (hors spécial) : nécessaire ? Sources possibles : sites des bannières (à examiner conditions d'utilisation).
 - Application mobile plus tard, ou web seulement ?
+
+## Décision 2026-12-28 (Marc)
+Les prix viennent d'un fichier (`prices.json`, voir [data-format.md](data-format.md)) ; les épiceries viennent d'OpenStreetMap. L'automatisme qui remplit le fichier est un sous-projet séparé, tenu par Marc. Une republication du site suffit pour prendre en compte un fichier mis à jour. Prochaine étape : go/no-go sur la maquette.
