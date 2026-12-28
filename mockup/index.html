@@ -43,11 +43,11 @@
     var(--bg)}
   header{background:linear-gradient(160deg,#fde047,#fbbf24 60%,#f59e0b);border:4px solid #000;border-radius:26px;box-shadow:8px 8px 0 var(--vio);padding:34px 20px 30px;overflow:hidden;min-height:230px}
   h1{color:#1a1200;text-shadow:3px 3px 0 #fff3a8,6px 6px 0 var(--vio);font-size:clamp(52px,12vw,104px);position:relative;z-index:2}
-  .sub{color:#3b2a00;font-weight:800;position:relative;z-index:2}
+  .sub{display:inline-block;color:#fcd34d;background:#1a1200;font-weight:800;position:relative;z-index:3;margin-top:18px;padding:8px 18px;border-radius:999px;border:3px solid #000;box-shadow:3px 3px 0 var(--vio)}
   .hb{position:absolute;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.35))}
   .hb1{width:clamp(130px,26vw,230px);height:auto;aspect-ratio:200/140;left:-14px;top:6px;transform:rotate(-14deg)}
   .hb2{width:clamp(120px,24vw,210px);height:auto;aspect-ratio:200/140;right:-10px;top:-4px;transform:rotate(22deg) scaleX(-1)}
-  .hb3{width:clamp(90px,18vw,150px);height:auto;aspect-ratio:200/140;right:18%;bottom:-26px;transform:rotate(-6deg)}
+  .hb3{width:clamp(80px,15vw,130px);height:auto;aspect-ratio:200/140;left:8%;bottom:-34px;transform:rotate(8deg);z-index:1}
   .rank{background:none!important;border:0!important;width:72px!important;height:56px!important;border-radius:0!important;position:relative;transform:none!important;color:#1a1200;font-size:22px}
   .rank{isolation:isolate}
   .rank::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'%3E%3Cpath d='M14 44C26 40 34 46 38 54 62 92 112 96 152 56 160 48 168 30 176 14 184 12 192 18 190 28 184 78 140 132 82 128 44 124 14 96 8 62 7 54 9 47 14 44Z' fill='%23fcd34d' stroke='%231a1200' stroke-width='9' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -70,7 +70,7 @@
   <svg class="hb hb1" aria-hidden="true"><use href="#ban"/></svg>
   <svg class="hb hb2" aria-hidden="true"><use href="#ban"/></svg>
   <svg class="hb hb3" aria-hidden="true"><use href="#ban"/></svg>
-  <h1>Banane</h1><p class="sub">Le bon spécial, sans faire trois détours.</p>
+  <h1>Banane</h1><p class="sub">Banane en spécial, c'est phénoménal!</p>
 </header>
 
   <div class="bar">
@@ -131,7 +131,7 @@ function render(){
   }).join("");
   const best=rows.filter(r=>r.p).sort(cmp.price)[0], worst=rows.filter(r=>r.p).sort(cmp.price).pop();
   const save=((worst.p.perLb-best.p.perLb)*3).toFixed(2).replace(".",",");
-  document.getElementById("joke").textContent=`Un régime de 3 lb chez ${best.c.name} plutôt que chez ${worst.c.name} : ${save} $ d'économisés. Le détour est rentable.`;
+  document.getElementById("joke").textContent=`Un régime de 3 lb chez ${best.c.name} plutôt que chez ${worst.c.name} : ${save} $ d'économisés. Un régime qui paie, ça se peut.`;
 }
 document.getElementById("s-price").onclick=()=>{mode="price";render()};
 document.getElementById("s-dist").onclick=()=>{mode="dist";render()};
