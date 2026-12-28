@@ -32,3 +32,10 @@ Vérifications faites (robots.txt + une requête polie, sans contournement) :
 - **Open Prices (Open Food Facts)** : API ouverte, mais seulement 17 prix de bananes au Canada, tous à Vancouver. Inutile ici.
 
 Conclusion : pas de source gratuite et respectueuse pour le prix régulier des grandes bannières. Pistes restantes : table de prix réguliers saisie à la main (par bannière, avec date), ou entente/API officielle si une bannière en offre une.
+
+## 4. Pistes créatives (2026-12-28)
+- **Pages produit Super C / Metro** : listées dans leurs sitemaps (`/p/4011` = banane) et autorisées par robots.txt, mais répondent 403 aux clients automatisés. Un Playwright « furtif » reviendrait à contourner un blocage voulu : écarté. Un Playwright honnête (User-Agent identifié) subirait le même 403.
+- **Google** : l'API Custom Search JSON est fermée aux nouveaux clients et s'éteint le 2027-01-01. Les aperçus IA de la page de recherche ne sont pas une API, et extraire la page de résultats va à l'encontre des règles de Google. Les aperçus se trompent aussi : Super C/Maxi 1,74 $/kg (aperçu de Marc) contre 1,52 $/kg (mtlblog 2026) pour la même banane.
+- **Calendrier des circulaires (Flipp, mesuré)** : IGA, Metro, Super C, Maxi, Walmart : jeudi → mercredi (24 → 30 déc.). Provigo : samedi → mardi. Mayrand : mercredi → mardi. Une tâche hebdomadaire le jeudi matin (après la publication) couvre presque tout.
+- **Portée régionale** : les circulaires Flipp sont par code postal ; le prix d'une même bannière varie peu dans une région mais pas garanti (franchises IGA, Provigo). À afficher comme « prix de la circulaire de votre région ».
+- **Idée retenue pour évaluer** : tâche CI hebdomadaire = (1) spéciaux via Flipp, (2) prix réguliers via recherche web avec modèle, chaque prix gardant URL source + date, avec revue humaine rapide avant publication.
